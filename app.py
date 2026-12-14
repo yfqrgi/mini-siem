@@ -36,7 +36,7 @@ with col_title:
 
 with col_refresh:
     st.write("")
-    if st.button("Update data", use_container_width=True):
+    if st.button("Update data", width="stretch"):
         st.rerun()
 
 df = load_data()
@@ -98,6 +98,6 @@ else:
             "attempts": "Number of Attempts",
             "attack_type": "Attack Type"
         },
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
