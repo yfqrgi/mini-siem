@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+<!-- ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge) -->
 
 A lightweight modular Security Information and Event Management (SIEM) tool designed to parse Linux authentication logs, detect security anomalies (e.g., SSH Brute-Force attacks), store incident logs in a relational database, and visualize metrics via an interactive web dashboard
 
@@ -98,5 +98,5 @@ ID: 2 | TIME: 2026-08-28 15:40:30 | IP: 192.168.1.100 | Attempts: 5 | Type: SSH 
 ID: 1 | TIME: 2026-08-27 16:22:42 | IP: 192.168.1.100 | Attempts: 5 | Type: SSH Brute-Force
 ```
 
-## License
-Distributed under the MIT License. See LICENSE for more information
+<!-- ## License
+Distributed under the MIT License. See LICENSE for more information -->
