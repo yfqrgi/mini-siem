@@ -82,7 +82,7 @@ python3 main.py
 Visualize metrics and historical security alerts:
 
 ```bash
-streamlit run app.py
+python3 -m streamlit run app.py
 ```
 
 ## Example CLI Output
