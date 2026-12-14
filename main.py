@@ -1,6 +1,6 @@
 from src.database import get_all_alerts, init_db
 from src.detector import detect_brute_force
-from src.parser import parse_ssh_logs
+from src.parser import parser_ssh_logs
 
 LOG_FILE = "logs/sample_auth.log"
 
@@ -13,7 +13,7 @@ def main():
     init_db()
 
     print(f"[*] '{LOG_FILE}' Analyzing logs...")
-    ip_counts = parse_ssh_logs(LOG_FILE)
+    ip_counts = parser_ssh_logs(LOG_FILE)
 
     print("\n=== SAFETY WARNINGS ===")
     detect_brute_force(ip_counts, threshold=3, save_to_db=True)
