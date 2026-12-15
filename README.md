@@ -22,16 +22,16 @@ A lightweight modular Security Information and Event Management (SIEM) tool desi
 ##  System Architecture
 
 ```text
-+-------------------+      +-------------------+      +---------------------+
-|  logs/auth.log    | ---> |   src/parser.py   | ---> |   src/detector.py   |
-| (Raw System Log)  |      | (Regex Extraction)|      | (Threat Detection)  |
-+-------------------+      +-------------------+      +---------------------+
-                                                                 |
-                                                                 v
-+-------------------+      +-------------------+      +---------------------+
-|   Streamlit UI    | <--- |  siem_events.db   | <--- |   src/database.py   |
-| (app.py Dashboard)|      | (SQLite Storage)  |      |  (Data Insertion)   |
-+-------------------+      +-------------------+      +---------------------+
++-----------------------+      +-----------------+      +---------------------+
+| logs/sample_auth.log  | ---> |  src/parser.py  | ---> |  src/detector.py    |
+| (Raw System Log)      |      | (Regex Parser)  |      | (Threat Detection)  |
++-----------------------+      +-----------------+      +---------------------+
+                                                                  |
+                                                                  v
++-----------------------+      +-----------------+      +---------------------+
+| Streamlit UI          | <--- | siem_events.db  | <--- |  src/database.py    |
+| (app.py Dashboard)    |      | (SQLite DB)     |      | (Insert & Query)    |
++-----------------------+      +-----------------+      +---------------------+
 ```
 
 ## Repository Structure
