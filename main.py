@@ -31,7 +31,7 @@ def main():
 
     print("\n==================================================")
     print("   IN TUPERMINAL TO VIEW THE WEB DASHBOARD:")
-    print("   streamlit run app.py")
+    print("   python3 -m streamlit run app.py")
     print("==================================================\n")
 
 
