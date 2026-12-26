@@ -1,5 +1,5 @@
 from collections import Counter
-from src.database import has_recent_alerts, save_alert
+from src.database import has_recent_alert, save_alert
 
 
 def _calc_severity(count: int, threshold: int) -> str:
