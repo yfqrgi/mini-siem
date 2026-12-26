@@ -1,6 +1,12 @@
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 
+SSH-FAILED-PATTERN = re.compile(
+    r"Failed password for (?:invalid user)?(?P<user>\S+) from (?P<ip>\d+\.\d+\.\d+\.\d+)"
+)
+WEB_AUTH_FAIL_PATTERN = re.compile(
+    r'(?P<ip>\d+\.\d+\.\d+\.\d+).*"(?:GET|POST|PUT).*"\s+(?:401|403)\b'
+)
 
 def parser_ssh_logs(log_path: str) -> Counter:
     pattern = r"Failed password for .* from (?P<ip>\d+\.\d+\.\d+\.\d+)"
