@@ -38,7 +38,7 @@ def init_db(db_path: Path = DB_NAME):
     conn.close()
 
 
-def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int = 15, db_path: Path = DB_NAME) -> bool:
+def has_recent_alert(ip_address: str, attack_type: str, cooldown_minutes: int = 15, db_path: Path = DB_NAME) -> bool:
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cutoff = (datetime.now() - timedelta(minutes=cooldown_minutes)).strftime("%Y-%m-%d %H:%M:%S")
