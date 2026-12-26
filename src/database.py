@@ -1,12 +1,13 @@
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
+from pathlib import Path
 
-DB_NAME = "siem_events.db"
+DB_NAME = Path("siem_events.db")
 
 
-def init_db():
+def init_db(dp_path: Path = DB_NAME):
     """"""
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(dp_path)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -16,9 +17,21 @@ def init_db():
             timestamp TEXT NOT NULL,
             ip_address TEXT NOT NULL,
             attempts INTEGER NOT NULL,
-            attack_type TEXT NOT NULL
+            attack_type TEXT NOT NULL,
+            severity TEXT NOT NULL DEFAULT 'MEDIUM'
         )
     """
+    )
+
+    cursor.execute("PRAGMA table_info(alerts)")
+    columns = {row[1] for row in cursor.fetchall()}
+    if "severity" not in columns:
+        cursor.execute(
+            "ALERT TABLE alets ADD COLUMN severity TEXT NOT NULL DEFAULT 'MEDIUM'"
+        )
+
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_alerts_ip_type ON alerts (ip_address, attack_type)"
     )
 
     conn.commit()
