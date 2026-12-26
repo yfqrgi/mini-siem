@@ -5,9 +5,9 @@ from pathlib import Path
 DB_NAME = Path("siem_events.db")
 
 
-def init_db(dp_path: Path = DB_NAME):
+def init_db(db_path: Path = DB_NAME):
     """"""
-    conn = sqlite3.connect(dp_path)
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -38,8 +38,8 @@ def init_db(dp_path: Path = DB_NAME):
     conn.close()
 
 
-def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int = 15, dp_path: Path = DB_NAME) -> bool:
-    conn = sqlite3.connect(dp_path)
+def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int = 15, db_path: Path = DB_NAME) -> bool:
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cutoff = (datetime.now() - timedelta(minutes=cooldown_minutes)).strftime("%Y-%m-%d %H:%M:%S")
     cursor.execute("""
@@ -54,7 +54,7 @@ def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int =
     return row is not None
 
 
-def save_alert(ip_address: str, attempts: int, attack_type: str = "SSH Brute-Force"):
+def save_alert(ip_address: str, attempts: int, attack_type: str = "SSH Brute-Force", severity: str = "HIGH", db_path: Path = DB_NAME):
     """"""
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
