@@ -56,7 +56,7 @@ def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int =
 
 def save_alert(ip_address: str, attempts: int, attack_type: str = "SSH Brute-Force", severity: str = "HIGH", db_path: Path = DB_NAME):
     """"""
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -66,19 +66,19 @@ def save_alert(ip_address: str, attempts: int, attack_type: str = "SSH Brute-For
         INSERT INTO alerts (timestamp, ip_address, attempts, attack_type)
         VALUES (?, ?, ?, ?)
     """,
-        (now, ip_address, attempts, attack_type),
+        (now, ip_address, attempts, attack_type, severity)
     )
 
     conn.commit()
     conn.close()
 
 
-def get_all_alerts():
+def get_all_alerts(db_path: Path = DB_NAME):
     """"""
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM alerts ORDER BY timestamp DESC")
+    cursor.execute("SELECT id, timestamp, ip_address, attack_type, severity FROM alerts ORDER BY timestamp DESC")
     rows = cursor.fetchall()
 
     conn.close()
