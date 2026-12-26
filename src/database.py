@@ -38,6 +38,22 @@ def init_db(dp_path: Path = DB_NAME):
     conn.close()
 
 
+def has_recent_alerts(ip_address: str, attack_type: str, cooldown_minutes: int = 15, dp_path: Path = DB_NAME) -> bool:
+    conn = sqlite3.connect(dp_path)
+    cursor = conn.cursor()
+    cutoff = (datetime.now() - timedelta(minutes=cooldown_minutes)).strftime("%Y-%m-%d %H:%M:%S")
+    cursor.execute("""
+    SELECT 1 FROM  alerts
+    WHERE ip_address = ? AND attack_type = ? AND timestamp >= ?
+    LIMIT 1
+    """,
+    (ip_address, attack_type, cutoff)
+    )
+    row = cursor.fetchone()
+    conn.close()
+    return row is not None
+
+
 def save_alert(ip_address: str, attempts: int, attack_type: str = "SSH Brute-Force"):
     """"""
     conn = sqlite3.connect(DB_NAME)
