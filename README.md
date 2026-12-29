@@ -66,7 +66,7 @@ cd mini-siem
 3. Set Up Virtual Environment & Dependencies
 
 ```bash
-python3 -m venv venv
+python3 -m venv venv      # On Windows: python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 Analyze system logs and update the database:
 
 ```bash
-python3 main.py
+python3 main.py           # On Windows: python main.py 
 ```
 
 5. Launch the Web Dashboard
@@ -84,6 +84,7 @@ Visualize metrics and historical security alerts:
 ```bash
 python3 -m streamlit run app.py
 ```
+> On Windows: python -m streamlit run app.py
 
 ## Example CLI Output
 
