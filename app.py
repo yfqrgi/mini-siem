@@ -2,7 +2,6 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 
-
 st.set_page_config(
     page_title="Mini SIEM Dashboard", page_icon="#", layout="wide"
 )
@@ -82,12 +81,20 @@ else:
     st.divider()
     st.subheader("Alert History")
 
-    search_ip = st.text_input("Search by IP address:", "")
+    f1, f2, f3 = st.columns([2, 1, 1])
+    with f1:
+        search_ip = st.text_input("Search by IP address:", "")
+    with f2:
+        severities = ["ALL"] + sorted(df["severity"].unique().tolist())
+        selected_sev = st.selectbox("Severity:", severities)
+    with f3:
+        types = ["ALL"] + sorted(df["attack_type"].unique().tolist())
+        selected_type = st.selectbox("Attack Type:", types)
 
     filtered_df = df.copy()
     if search_ip:
         filtered_df = filtered_df[
-            filtered_df["ip_address"].str.contains(search_ip, case=False)
+            filtered_df["ip_address"].str.contains(search_ip, case=False, na=False)
         ]
 
     st.dataframe(
@@ -98,9 +105,18 @@ else:
                 "Time", format="YYYY-MM-DD HH-mm:ss"
             ),
             "ip_address": "IP Address",
-            "attempts": "Number of Attempts",
-            "attack_type": "Attack Type"
+            "attempts": "Attempts",
+            "attack_type": "Attack Type",
+            "severity": "Severity"
         },
-        width="stretch",
+        use_container_width=True,
         hide_index=True,
+    )
+
+    csv_data = filtered_df.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        "Download filtered alerts (CSV)",
+        data=csv_data,
+        file_name="siem_alerts.csv",
+        mime="text/csv",
     )
