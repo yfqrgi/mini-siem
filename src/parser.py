@@ -14,7 +14,7 @@ def parse_logs(log_path: str) -> dict[str, Counter]:
     Returns:
       {
         "SSH Brute-Force": Counter({ip: count}),
-        "Web Auth Failure": Counter({ip: count})
+        "Web Auth Failure": Counter({ip: count}),
       }
     """
     counts: dict[str, Counter] = defaultdict(Counter)

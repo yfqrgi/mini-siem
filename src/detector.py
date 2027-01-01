@@ -15,7 +15,7 @@ def detect_threats(grouped_counts: dict[str, Counter], threshold: int = 3, coold
 
     for attack_type, ip_count in grouped_counts.items():
         for ip, count in ip_count.items():
-            if count > threshold:
+            if count < threshold:
                 continue
 
             severity = _calc_severity(count, threshold)
@@ -44,5 +44,5 @@ def detect_threats(grouped_counts: dict[str, Counter], threshold: int = 3, coold
     return alerts_found
 
 
-def detect_brute_force(ip_count: Counter, threshold: int=3, save_to_db: bool = True) -> list[dict]:
+def detect_brute_force(ip_count: Counter, threshold: int = 3, save_to_db: bool = True) -> list[dict]:
     return detect_threats({"SSH Brute-Force": ip_count}, threshold=threshold, save_to_db=save_to_db)
