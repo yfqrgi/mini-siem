@@ -39,7 +39,7 @@ with col_title:
 
 with col_refresh:
     st.write("")
-    if st.button("Update data", width="stretch"):
+    if st.button("Update data", use_container_width=True):
         st.rerun()
 
 df = load_data()
