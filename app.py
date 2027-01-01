@@ -44,7 +44,7 @@ with col_refresh:
 df = load_data()
 
 if df.empty:
-    st.warning("There are no warnings in the database yet")
+    st.warning("There are no alerts in the database yet")
 else:
     st.divider()
 
@@ -74,7 +74,7 @@ else:
         st.bar_chart(ip_counts)
 
     with g2:
-        st.subheader("Distribution by attack type")
+        st.subheader("Distribution by Attack Type")
         attack_type_counts = df["attack_type"].value_counts()
         st.bar_chart(attack_type_counts)
 
@@ -102,12 +102,12 @@ else:
         column_config={
             "id": "ID",
             "timestamp": st.column_config.DatetimeColumn(
-                "Time", format="YYYY-MM-DD HH-mm:ss"
+                "Time", format="YYYY-MM-DD HH:mm:ss"
             ),
             "ip_address": "IP Address",
             "attempts": "Attempts",
             "attack_type": "Attack Type",
-            "severity": "Severity"
+            "severity": "Severity",
         },
         use_container_width=True,
         hide_index=True,
