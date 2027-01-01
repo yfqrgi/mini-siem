@@ -54,10 +54,10 @@ else:
     top_attacker = df["ip_address"].mode()[0]
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric(label="Total Alerts", total_alerts)
-    m2.metric(label="Suspicious IPs", unique_ips)
-    m3.metric(label="Total Failed Attempts", total_attempts)
-    m4.metric(label="Top Attacker IP", top_attacker)
+    m1.metric("Total Alerts", total_alerts)
+    m2.metric("Suspicious IPs", unique_ips)
+    m3.metric("Total Failed Attempts", total_attempts)
+    m4.metric("Top Attacker IP", top_attacker)
 
     st.divider()
 
