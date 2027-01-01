@@ -35,9 +35,7 @@ def load_data() -> pd.DataFrame:
 col_title, col_refresh = st.columns([4, 1])
 with col_title:
     st.title("Mini SIEM & Threat Detection Dashboard")
-    st.caption(
-        "Real-time log analysis and anomaly monitoring dashboard"
-    )
+    st.caption("Real-time log analysis and anomaly monitoring dashboard")
 
 with col_refresh:
     st.write("")
