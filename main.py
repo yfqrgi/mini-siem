@@ -1,8 +1,9 @@
+from pathlib import Path
 from src.database import get_all_alerts, init_db
-from src.detector import detect_brute_force
-from src.parser import parser_ssh_logs
+from src.detector import detect_threats
+from src.parser import parse_logs
 
-LOG_FILE = "logs/sample_auth.log"
+LOG_FILE = Path("logs/sample_auth.log")
 
 
 def main():
@@ -12,25 +13,26 @@ def main():
 
     init_db()
 
-    print(f"[*] '{LOG_FILE}' Analyzing logs...")
-    ip_counts = parser_ssh_logs(LOG_FILE)
+    print(f"[*] Analyzing logs: '{LOG_FILE}'")
+    grouped_counts = parse_logs(str(LOG_FILE))
 
     print("\n=== SAFETY WARNINGS ===")
-    detect_brute_force(ip_counts, threshold=3, save_to_db=True)
+    detect_threats(grouped_counts, threshold=3, cooldown_minutes=15, save_to_db=True)
 
     print("\n=== LATEST ALERTS ON DATABASE ===")
     alerts = get_all_alerts()
 
     if alerts:
         for alert in alerts[:5]:
+            alert_id, ts, ip, attempts, attack_type, severity = alert
             print(
-                f"ID: {alert[0]} | TIME: {alert[1]} | IP: {alert[2]} | Attempts: {alert[3]} | Type: {alert[4]}"
+                f"ID: {alert_id} | TIME: {ts} | SEV: {severity} | IP: {ip} | Attempts: {attempts} | Type: {attack_type}"
             )
     else:
         print("[INFO] There are no alerts in the database yet.")
 
     print("\n==================================================")
-    print("   IN TUPERMINAL TO VIEW THE WEB DASHBOARD:")
+    print("   RUN DASHBOARD IN TERMINAL:")
     print("   python3 -m streamlit run app.py")
     print("==================================================\n")
 
