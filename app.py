@@ -51,14 +51,14 @@ else:
 
     total_alerts = len(df)
     unique_ips = df["ip_address"].nunique()
-    total_attempts = df["attempts"].sum()
-    top_attacker = df["ip_address"].mode()[0] if not df.empty else "N/A"
+    total_attempts = int(df["attempts"].sum())
+    top_attacker = df["ip_address"].mode()[0]
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric(label="Total Warnings (Alerts)", value=total_alerts)
-    m2.metric(label="Number of suspicious IPs", value=unique_ips)
-    m3.metric(label="Common Unsuccessful Attempts", value=total_attempts)
-    m4.metric(label="Most active attacker IP", value=top_attacker)
+    m1.metric(label="Total Alerts", total_alerts)
+    m2.metric(label="Suspicious IPs", unique_ips)
+    m3.metric(label="Total Failed Attempts", total_attempts)
+    m4.metric(label="Top Attacker IP", top_attacker)
 
     st.divider()
 
@@ -69,18 +69,18 @@ else:
         ip_counts = (
             df.groupby("ip_address")["attempts"]
             .sum()
-            .reset_index()
-            .sort_values(by="attempts", ascending=False)
+            .sort_values(ascending=False)
+            .head(10)
         )
+        st.bar_chart(ip_counts)
 
-    with g1:
+    with g2:
         st.subheader("Distribution by attack type")
         attack_type_counts = df["attack_type"].value_counts()
-        st.bar_chart(data=attack_type_counts, color="#FFA500")
+        st.bar_chart(attack_type_counts)
 
     st.divider()
-
-    st.subheader("All Alert History")
+    st.subheader("Alert History")
 
     search_ip = st.text_input("Search by IP address:", "")
 
