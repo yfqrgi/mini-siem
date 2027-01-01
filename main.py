@@ -13,13 +13,13 @@ def main():
 
     init_db()
 
-    print(f"[*] Analyzing logs: '{LOG_FILE}'")
+    print(f"[*] Analyzing logs: '{LOG_FILE}'...")
     grouped_counts = parse_logs(str(LOG_FILE))
 
-    print("\n=== SAFETY WARNINGS ===")
+    print("\n=== SECURITY WARNINGS ===")
     detect_threats(grouped_counts, threshold=3, cooldown_minutes=15, save_to_db=True)
 
-    print("\n=== LATEST ALERTS ON DATABASE ===")
+    print("\n=== LATEST ALERTS IN DATABASE ===")
     alerts = get_all_alerts()
 
     if alerts:
