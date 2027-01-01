@@ -10,10 +10,15 @@ st.set_page_config(
 DB_PATH = "siem_events.db"
 
 
-def load_data():
+def load_data() -> pd.DataFrame:
     try:
         conn = sqlite3.connect(DB_PATH)
-        query = "SELECT * FROM alerts ORDER BY timestamp DESC"
+        query = """
+            SELECT id, timestamp, ip_address, attempts, attack_type,
+                   COALESCE(severity, 'MEDIUM') AS severity
+            FROM alerts
+            ORDER BY timestamp DESC
+        """
         df = pd.read_sql_query(query, conn)
         conn.close()
 
